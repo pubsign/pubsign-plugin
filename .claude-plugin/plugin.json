@@ -1,0 +1,13 @@
+{
+  "name": "pubsign",
+  "version": "1.0.0",
+  "description": "Sign and check domain authorship with _pubsign",
+  "author": {
+    "name": "Public Sign",
+    "url": "https://pubsign.org"
+  },
+  "homepage": "https://pubsign.org",
+  "repository": "https://github.com/pubsign/pubsign-plugin",
+  "license": "Apache-2.0",
+  "mcpServers": "./mcp.json"
+}
