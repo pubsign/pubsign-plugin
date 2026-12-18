@@ -11,5 +11,5 @@
   "license": "Apache-2.0",
   "privacyPolicyUrl": "https://pubsign.org/privacy",
   "icon": "./.claude-plugin/icon.png",
-  "mcpServers": "./mcp.json"
+  "mcpServers": "./.mcp.json"
 }
