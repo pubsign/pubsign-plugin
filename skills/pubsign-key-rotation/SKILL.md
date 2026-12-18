@@ -1,6 +1,6 @@
 ---
 name: pubsign-key-rotation
-description: Plan zero-downtime dual-key _pubsign rotations and emergency key revocations (draft-heggie-pubsign-01 Section 8). Use when rotating Ed25519 keys or responding to key compromise. Don't use for API key rotation.
+description: Plan zero-downtime dual-key _pubsign rotations and emergency key revocations (draft-heggie-pubsign-01 Section 8). Use when rotating Ed25519 keys or responding to key compromise. Don't use for OAuth token rotation.
 ---
 
 # Key Rotation & Emergency Revocation

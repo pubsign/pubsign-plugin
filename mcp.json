@@ -1,16 +1,10 @@
 {
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
     "pubsign": {
-      "type": "streamable-http",
+      "type": "http",
       "url": "https://mcp.pubsign.org/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "none"
-          }
-        }
-      }
+      "title": "Public Sign",
+      "description": "Sign and check domain authorship with _pubsign"
     }
   }
 }

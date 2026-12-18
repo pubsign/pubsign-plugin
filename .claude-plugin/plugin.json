@@ -9,5 +9,7 @@
   "homepage": "https://pubsign.org",
   "repository": "https://github.com/pubsign/pubsign-plugin",
   "license": "Apache-2.0",
+  "privacyPolicyUrl": "https://pubsign.org/privacy",
+  "icon": "./.claude-plugin/icon.png",
   "mcpServers": "./mcp.json"
 }
