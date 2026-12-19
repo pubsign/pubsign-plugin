@@ -1,6 +1,6 @@
 {
   "name": "pubsign",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Sign and check domain authorship with _pubsign",
   "author": {
     "name": "Public Sign",
