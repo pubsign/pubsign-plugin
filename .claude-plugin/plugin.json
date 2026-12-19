@@ -1,14 +1,27 @@
 {
   "name": "pubsign",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "description": "Sign and check domain authorship with _pubsign",
   "author": {
     "name": "Public Sign",
     "url": "https://pubsign.org"
   },
   "homepage": "https://pubsign.org",
+  "documentationUrl": "https://docs.pubsign.org/mcp",
+  "supportUrl": "https://pubsign.org/contact",
   "repository": "https://github.com/pubsign/pubsign-plugin",
   "license": "Apache-2.0",
   "privacyPolicyUrl": "https://pubsign.org/privacy",
+  "termsOfServiceUrl": "https://pubsign.org/terms",
+  "keywords": [
+    "pubsign",
+    "rfc9421",
+    "rfc9530",
+    "dnssec",
+    "ed25519",
+    "http-signatures",
+    "domain-authorship",
+    "security"
+  ],
   "icon": "./.claude-plugin/icon.png"
 }
