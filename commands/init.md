@@ -1,7 +1,6 @@
 ---
-description: Scaffold a local Ed25519 keypair, _pubsign TXT record, and /.well-known/pubsign document.
+description: Generate a _pubsign DNS TXT record and /.well-known/pubsign setup checklist for a domain
+argument-hint: <domain>
 ---
 
-# Initialize Public Sign
-
-Run `npx pubsign init <domain>` locally so the Ed25519 signing key stays strictly local. Print the <=254-octet `_pubsign` TXT record and `/.well-known/pubsign` scaffold, then confirm live with `/check`.
+Guide the user through generating a local Ed25519 keypair using built-in `openssl` or WebCrypto so the private key stays strictly local. Draft the <=254-octet `_pubsign.<domain>` TXT record and `/.well-known/pubsign` JSON scaffold, then confirm live using the MCP `inspect_dns_record` and `check_domain` tools.

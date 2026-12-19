@@ -20,7 +20,7 @@ jobs:
             const fs = require("fs");
             const p = JSON.parse(fs.readFileSync(".claude-plugin/plugin.json","utf8"));
             const m = JSON.parse(fs.readFileSync(".mcp.json","utf8"));
-            if (p.version !== "1.1.0") throw new Error("version");
+            if (p.version !== "1.1.1") throw new Error("version");
             if (m.mcpServers.pubsign.url !== "https://mcp.pubsign.org/mcp") throw new Error("url");
             if (!fs.existsSync(".claude-plugin/icon.png")) throw new Error("icon");
             console.log("Plugin CI OK");

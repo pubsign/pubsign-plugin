@@ -1,19 +1,13 @@
 ---
 name: pubsign-middleware
-description: Add RFC 9530 Content-Digest and RFC 9421 Ed25519 HTTP response signing using official Public Sign SDKs (JS/TS, Python, Go, Rust, PHP, Java). Use when integrating signing middleware. Don't use for OAuth or JWT session tokens.
+description: Add RFC 9530 Content-Digest and RFC 9421 Ed25519 HTTP response signing using standard WebCrypto or Public Sign SDK guides. Use when integrating signing middleware. Don't use for OAuth or JWT session tokens.
 ---
 
 # Public Sign HTTP Signing Middleware
 
-Official 10/10 conformance SDKs:
-- JS/TS: `npm install pubsign` (100% WebCrypto; runs on Cloudflare Workers, Vercel Edge, Next.js, Node 20+, Deno, and Bun with `.d.ts` types)
-- Python: `pip install pubsign` (FastAPI, Starlette, WSGI)
-- Go: `go get github.com/pubsign/pubsign-go`
-- Rust: `cargo add pubsign-rs`
-- PHP: `composer require pubsign/pubsign`
-- Java: `org.pubsign:pubsign`
+Public Sign uses standard RFC 9530 (`Content-Digest: sha-256=:<base64>:`) and RFC 9421 (`Signature-Input`, `Signature`) Ed25519 headers, implementable directly with built-in WebCrypto (`crypto.subtle`) or the official open-source reference libraries documented at `https://docs.pubsign.org/sdks` (JavaScript/TypeScript, Python, Go, Rust, PHP, Java).
 
-Key defaults in `v1.1.0`:
-- `createPubsignSigner()` defaults to `failOpen: true` (origin never returns HTTP 500 on key hiccups), accepts 4 private key formats (PEM, `\n`-escaped PEM, base64 DER/PEM, or 32-byte base64url seed), auto-appends `Cache-Control: no-transform` + `Vary: Accept-Encoding`, and skips authenticated responses unless opted in.
-- `withPubSign(fetch)` runs local-first DNS + HTTPS checks by default and supports `reportOnly: true` + `onReport` for shadow enterprise rollouts.
-- Always cover `@authority`, `@path`, and `content-digest` in `Signature-Input` (plus `@query` on parameterized APIs) with `created` and `expires`. Test locally before DNS rollout with `npx pubsign dev` or MCP `validate_http_signature` (`dns_txt` override). Error reference: `https://docs.pubsign.org/errors`.
+Key implementation defaults:
+- Sign public responses fail-open (`failOpen: true`) so missing keys never cause HTTP 500 outages, auto-append `Cache-Control: no-transform` and `Vary: Accept-Encoding`, and skip authenticated responses (`Authorization`, `Cookie`, `Set-Cookie`) unless explicitly opted in.
+- Run verifier checks locally against DNS and the target HTTPS origin with optional `reportOnly: true` shadow mode during rollout.
+- Always cover `@authority`, `@path`, and `content-digest` in `Signature-Input` (plus `@query` on parameterized APIs) with `created` and `expires`. Test before DNS rollout using MCP `validate_http_signature` (`dns_txt` override). Error reference: `https://docs.pubsign.org/errors`.
