@@ -5,7 +5,7 @@ description: Publish _pubsign DNS TXT records (<=254 octets, DNSSEC, no CNAME) a
 
 # Public Sign Setup
 
-1. Generate an Ed25519 keypair locally using built-in `openssl` (`openssl genpkey -algorithm ed25519`) or your runtime's standard WebCrypto / `node:crypto` library. Signing keys stay strictly local to the publisher and are never sent to any remote server or MCP tool.
+1. Generate an Ed25519 keypair locally using your runtime's built-in WebCrypto or standard cryptographic library. Signing keys stay strictly local to the publisher and are never sent to any remote server or MCP tool.
 2. Publish a single direct TXT record at `_pubsign.<domain>` (no CNAME, <=254 octets, recommended TTL 300s to 3600s):
    `v=pubsign1; alg=ed25519; k=<base64url-32B-pubkey>; jwks=https://<domain>/.well-known/pubsign`
    For post-quantum readiness (`alg=ml-dsa-65`), anchor the 43-char base64url RFC 7638 SHA-256 key thumbprint via `kh=`.

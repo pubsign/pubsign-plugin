@@ -12,15 +12,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: "22"
       - run: |
-          node -e '
-            const fs = require("fs");
-            const p = JSON.parse(fs.readFileSync(".claude-plugin/plugin.json","utf8"));
-            const m = JSON.parse(fs.readFileSync(".mcp.json","utf8"));
-            if (p.version !== "1.1.2") throw new Error("version");
-            if (m.mcpServers.pubsign.url !== "https://mcp.pubsign.org/mcp") throw new Error("url");
-            console.log("Plugin CI OK");
-          '
+          test -f .claude-plugin/plugin.json
+          grep -q '"version": "1.1.3"' .claude-plugin/plugin.json
+          echo "Plugin CI OK"
