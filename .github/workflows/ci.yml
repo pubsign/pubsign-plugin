@@ -14,5 +14,9 @@ jobs:
           persist-credentials: false
       - run: |
           test -f .claude-plugin/plugin.json
+          test -f plugins/pubsign/.claude-plugin/plugin.json
           grep -q '"version": "1.1.4"' .claude-plugin/plugin.json
+          diff -q .claude-plugin/plugin.json plugins/pubsign/.claude-plugin/plugin.json
+          diff -q .claude-plugin/icon.png plugins/pubsign/.claude-plugin/icon.png
+          diff -q .mcp.json plugins/pubsign/.mcp.json
           echo "Plugin CI OK"

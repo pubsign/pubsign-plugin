@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "pubsign": {
+      "type": "http",
+      "url": "https://mcp.pubsign.org/mcp",
+      "title": "Public Sign",
+      "description": "Sign and check domain authorship with _pubsign"
+    }
+  }
+}
